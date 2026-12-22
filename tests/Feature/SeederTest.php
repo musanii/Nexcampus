@@ -32,5 +32,5 @@ it('refuses to seed in production without admin details', function () {
     config(['nexcampus.admin_email' => null, 'nexcampus.admin_password' => null]);
     $this->app['env'] = 'production';
 
-    $this->seed(DatabaseSeeder::class);
+    (new DatabaseSeeder)->run();
 })->throws(RuntimeException::class);

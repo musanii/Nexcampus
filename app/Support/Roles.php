@@ -9,15 +9,25 @@ namespace App\Support;
 final class Roles
 {
     public const SUPER_ADMIN = 'super_admin';
+
     public const ADMIN = 'admin';
+
     public const STUDENT = 'student';
+
     public const PARENT = 'parent';
+
     public const TUTOR = 'tutor';
+
     public const EXAM_OFFICER = 'exam_officer';
+
     public const ACCOUNTANT = 'accountant';
+
     public const HR_OFFICER = 'hr_officer';
+
     public const HOSTEL_MANAGER = 'hostel_manager';
+
     public const LIBRARIAN = 'librarian';
+
     public const ADMISSIONS_OFFICER = 'admissions_officer';
 
     public const ALL = [
