@@ -2,24 +2,52 @@
 
 namespace Database\Seeders;
 
+use App\Models\Campus;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Support\Roles;
 use Illuminate\Database\Seeder;
+use RuntimeException;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
-     * Seed the application's database.
+     * Seed the first campus and the first super administrator.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $email = config('nexcampus.admin_email');
+        $password = config('nexcampus.admin_password');
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        if (app()->isProduction() && (! $email || ! $password)) {
+            throw new RuntimeException(
+                'Set NEXCAMPUS_ADMIN_EMAIL and NEXCAMPUS_ADMIN_PASSWORD in .env before seeding in production.'
+            );
+        }
+
+        // Development defaults only. These are never used in production.
+        $email = $email ?: 'admin@nexcampus.test';
+        $password = $password ?: 'password';
+
+        $this->call(RolesSeeder::class);
+
+        $campus = Campus::firstOrCreate(
+            ['code' => config('nexcampus.campus_code')],
+            ['name' => config('nexcampus.campus_name')],
+        );
+
+        $admin = User::firstOrCreate(
+            ['email' => $email],
+            [
+                'name' => config('nexcampus.admin_name'),
+                'password' => $password,
+                'campus_id' => $campus->id,
+                'user_type' => 'staff',
+                'status' => 'active',
+            ],
+        );
+
+        if (! $admin->hasRole(Roles::SUPER_ADMIN)) {
+            $admin->assignRole(Roles::SUPER_ADMIN);
+        }
     }
 }

@@ -1,6 +1,9 @@
 <?php
 
+use App\Models\Campus;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 /*
@@ -15,7 +18,7 @@ use Tests\TestCase;
 */
 
 pest()->extend(TestCase::class)
- // ->use(RefreshDatabase::class)
+    ->use(RefreshDatabase::class)
     ->in('Feature');
 
 /*
@@ -44,7 +47,17 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+/**
+ * Create a user holding the given role. A campus is created unless campus_id is passed.
+ *
+ * @param  array<string, mixed>  $attributes
+ */
+function userWithRole(string $role, array $attributes = []): User
 {
-    // ..
+    Role::findOrCreate($role, 'web');
+
+    $user = User::factory()->create($attributes + ['campus_id' => Campus::factory()]);
+    $user->assignRole($role);
+
+    return $user;
 }
