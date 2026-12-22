@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, intl, pdo_sqlite, sqlite3, bcmath, zip, fileinfo
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          set -o pipefail
+          composer install --no-interaction --prefer-dist 2>&1 | tee install-report.txt
+
+      - name: Prepare environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate --no-interaction
+
+      - name: Publish roles package files if they are missing
+        shell: bash
+        run: |
+          if ! ls database/migrations | grep -q 'create_permission_tables'; then
+            php artisan vendor:publish --provider="Spatie\Permission\PermissionServiceProvider" --no-interaction
+            mkdir -p published
+            cp config/permission.php published/ 2>/dev/null || true
+            cp database/migrations/*create_permission_tables* published/ 2>/dev/null || true
+          fi
+
+      - name: Code style (Pint)
+        continue-on-error: true
+        shell: bash
+        run: vendor/bin/pint --test 2>&1 | tee pint-report.txt
+
+      - name: Run tests
+        shell: bash
+        run: |
+          set -o pipefail
+          vendor/bin/pest --colors=never 2>&1 | tee test-report.txt
+
+      - name: Save reports as a build artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-reports
+          path: |
+            install-report.txt
+            pint-report.txt
+            test-report.txt
+            published
+          if-no-files-found: ignore
+
+      - name: Publish reports to the ci-results branch
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/res
+          cp install-report.txt pint-report.txt test-report.txt /tmp/res/ 2>/dev/null || true
+          cp -r published /tmp/res/ 2>/dev/null || true
+          echo "Commit: ${GITHUB_SHA}" > /tmp/res/commit.txt
+          cd /tmp/res
+          git init -q
+          git checkout -q -b ci-results
+          git add .
+          git -c user.name="nexcampus-ci" -c user.email="ci@nexcampus.invalid" commit -qm "CI reports for ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-results
