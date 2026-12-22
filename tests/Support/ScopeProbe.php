@@ -11,6 +11,8 @@ class ScopeProbe extends Model
     use BelongsToCampus;
 
     protected $table = 'scope_probes';
+
     protected $guarded = [];
+
     public $timestamps = false;
 }

@@ -15,7 +15,7 @@ trait BelongsToCampus
 {
     public static function bootBelongsToCampus(): void
     {
-        static::addGlobalScope(new CampusScope());
+        static::addGlobalScope(new CampusScope);
 
         static::creating(function ($model) {
             if ($model->campus_id === null && auth()->check()) {
