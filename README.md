@@ -1,58 +1,123 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# NexCampus
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A campus management platform by **Nexcore Systems**. One login gives students, staff, parents and applicants access to 15 integrated modules: admissions, learning, examinations, fees, finance, HR, hostels and libraries.
 
-## About Laravel
+First client: **St Luke's Medical Training College** (one campus, about 2,000 students, about 2,200 users including staff). The platform is built **multi-campus-ready**, so more campuses can be added later on the same instance without redevelopment.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+The contractual baseline is the Software Requirements Specification (SRS). Requirement IDs below (for example FEE-2) refer to it.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Scope
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### The 15 core modules
 
-## Learning Laravel
+| # | Module | Main users |
+|---|--------|-----------|
+| 1 | Student Portal | Students |
+| 2 | Staff Portal | Tutors and staff |
+| 3 | Parents Portal | Parents and guardians |
+| 4 | Fee Management (M-Pesa and bank payments) | Accountants, students |
+| 5 | Examination Management | Exam officer |
+| 6 | Online Examination and Proctoring (Safe Exam Browser) | Tutors, students |
+| 7 | Results Management and Transcripts (QR-verified) | Exam officer, tutors |
+| 8 | TVET and Portfolio of Evidence (CBET/CDACC) | Tutors, assessors, students |
+| 9 | Finance and Accounts | Finance office |
+| 10 | HR and Payroll | HR officers |
+| 11 | Hostel Management | Hostel manager |
+| 12 | Library Management | Librarian |
+| 13 | E-Library | Students, librarian |
+| 14 | E-Learning (Moodle) | Tutors, students |
+| 15 | Online Admissions | Applicants, admissions office |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Nursing and clinical features
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- NCK exam registration data view and export
+- Clinical placement (MRP) management with competency records and hours
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Platform
 
-## Agentic Development
+Single sign-on across NexCampus and Moodle, role-based access, campus isolation, an immutable audit log, M-Pesa Daraja and bank payments, SMS and email notices, data migration, training and go-live support.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Optional modules (built only on written order)
+
+Stores and procurement, asset register, transport, alumni tracking.
+
+### Design rules
+
+1. One identity per person across all modules; roles decide what each module shows.
+2. Fee clearance is a single source of truth. Exams, Results and Hostel read it and never recompute it.
+3. Every create, change, approval and release of money, marks and records goes to the audit log with user, time and old and new values.
+4. Campus, programme and department are filters on all data.
+5. A record created in one module is available to every other module without re-entry.
+6. Fee, grading and statutory payroll rules are configuration, not code.
+
+## Technology
+
+- **Application:** Laravel with Blade views, as a single monolith. Livewire and Alpine only where a screen needs to be interactive.
+- **Roles and permissions:** `spatie/laravel-permission`. Eleven default roles: super admin, admin, student, parent, tutor, exam officer, accountant, HR officer, hostel manager, librarian, admissions officer.
+- **Campus isolation:** a global Eloquent scope on every campus-owned model.
+- **Audit trail:** model events writing to an append-only `audit_logs` table.
+- **Tests:** Pest. Pint for code style.
+- **E-learning:** Moodle runs separately, themed to match NexCampus. NexCampus is the identity provider (OAuth2/OpenID Connect), enrols students from registration data and receives grades and attendance back over REST.
+- **Live classes:** BigBlueButton, launched from Moodle.
+- **Proctored exams:** Safe Exam Browser, with configuration files generated by NexCampus. The exam server rejects other browsers.
+- **Database:** a central relational database; SQLite for tests.
+
+## Delivery plan
+
+About six months in three phases. Each phase ends with acceptance testing against the SRS and go-live of its modules, then a 3-month warranty.
+
+| Phase | Months | Modules |
+|-------|--------|---------|
+| 1 | 1 to 2 | Platform core, Student, Staff and Parents portals, Fee Management, Online Admissions |
+| 2 | 3 to 4 | Examination Management, Online Exams, Results, TVET and PoE, E-Learning, nursing and clinical features |
+| 3 | 5 to 6 | Finance, HR and Payroll, Hostel, Library, E-Library |
+| All | 1 to 6 | Data migration, training, deployment (spread across the phases) |
+
+### Build order inside Phase 1
+
+1. **Platform core:** sign in by email or admission/staff number, roles, campuses, campus isolation, audit log.
+2. **Fee Management and the Student dashboard:** fee structures, invoices, payments, statements, clearance.
+3. **Single sign-on to Moodle** and the themed Moodle site.
+4. **Student, Staff and Parents portals.**
+5. **Online Admissions**, converting accepted applicants into student records.
+
+### Status
+
+| Item | State |
+|------|-------|
+| SRS and quotation | Delivered to the client |
+| Design preview (Laravel screens and Moodle theme) | Approved |
+| Laravel scaffold | In this repository |
+| Platform core | Written, being merged into the scaffold |
+| Phase 1 remainder | Not started |
+| Phases 2 and 3 | Not started |
+
+## Non-functional targets
+
+- Pages load in under 3 seconds on a typical campus connection; mobile-friendly.
+- Sized for one campus and about 2,200 users, with design targets of 1,500 concurrent users in normal use and 1,000 concurrent online-exam candidates.
+- 99.5% monthly uptime outside announced maintenance; daily off-site backups; restore tested quarterly.
+- HTTPS everywhere, hashed passwords, lockout after repeated failures, optional two-factor for staff, finance and admin roles.
+- Compliance with the Kenya Data Protection Act, 2019.
+
+## Local setup
+
+Needs PHP 8.3 or newer, Composer and Node.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer setup
+composer dev
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Run the tests with `composer test`.
 
 ## Contributing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- Follow the conventions in `CLAUDE.md`.
+- Add tests with every change. Most should be feature tests.
+- Run `vendor/bin/pint` before committing.
+- Do not add or change dependencies without agreeing it first.
 
-## Code of Conduct
+## Ownership
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Copyright Nexcore Systems, Nairobi. Licence terms for the client's copy of the source code are set out in the signed quotation.
