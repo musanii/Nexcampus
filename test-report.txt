@@ -1,0 +1,53 @@
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true
+
+   PASS  Tests\Feature\AuditTest
+  ✓ it logs a created record with the signed-in user                     0.18s  
+  ✓ it records old and new values on update                              0.01s  
+  ✓ it never writes passwords or tokens to the log                       0.01s  
+  ✓ it cannot be changed or deleted                                      0.01s  
+
+   PASS  Tests\Feature\CampusScopeTest
+  ✓ it shows a user only their own campus                                0.02s  
+  ✓ it gives new rows the signed-in users campus                         0.01s  
+  ✓ it lets a super admin see every campus                               0.11s  
+  ✓ it applies no filter when nobody is signed in                        0.01s  
+
+   PASS  Tests\Feature\CampusTest
+  ✓ it lets an admin add a campus and uppercases its code                0.03s  
+  ✓ it rejects a duplicate campus code                                   0.02s  
+  ✓ it requires a campus name                                            0.01s  
+  ✓ it stops a student adding a campus                                   0.02s  
+  ✓ it lists the campuses                                                0.01s  
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ guests are sent to the sign-in page                                  0.01s  
+
+   PASS  Tests\Feature\LoginTest
+  ✓ it shows the sign-in page                                            0.01s  
+  ✓ it signs in with an email address                                    0.02s  
+  ✓ it signs in with an admission number                                 0.01s  
+  ✓ it rejects a wrong password                                          0.21s  
+  ✓ it refuses accounts that are not active with ('suspended')           0.21s  
+  ✓ it refuses accounts that are not active with ('inactive')            0.21s  
+  ✓ it throttles repeated sign-in attempts                               1.02s  
+  ✓ it shows the dashboard to a signed-in user and signs them out        0.02s  
+  ✓ it keeps the password out of the user payload                        0.01s  
+
+   PASS  Tests\Feature\RoleAccessTest
+  ✓ it sends guests to the sign-in page                                  0.01s  
+  ✓ it forbids roles that are not allowed with ('student')               0.01s  
+  ✓ it forbids roles that are not allowed with ('tutor')                 0.01s  
+  ✓ it forbids roles that are not allowed with ('accountant')            0.01s  
+  ✓ it allows admins and super admins with ('admin')                     0.01s  
+  ✓ it allows admins and super admins with ('super_admin')               0.01s  
+
+   PASS  Tests\Feature\SeederTest
+  ✓ it creates the roles, the first campus and a super admin             0.02s  
+  ✓ it changes nothing when run twice                                    0.02s  
+  ✓ it refuses to seed in production without admin details               0.01s  
+
+  Tests:    33 passed (82 assertions)
+  Duration: 2.40s
+
