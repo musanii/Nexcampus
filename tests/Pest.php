@@ -1,7 +1,11 @@
 <?php
 
 use App\Models\Campus;
+use App\Models\FeeStructure;
+use App\Models\Programme;
+use App\Models\Student;
 use App\Models\User;
+use App\Support\Roles;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Spatie\Permission\Models\Role;
 use Tests\TestCase;
@@ -60,4 +64,38 @@ function userWithRole(string $role, array $attributes = []): User
     $user->assignRole($role);
 
     return $user;
+}
+
+/**
+ * Create a student (with a user who holds the student role) at the given campus.
+ *
+ * @param  array<string, mixed>  $attributes
+ */
+function studentIn(Campus $campus, array $attributes = [], ?Programme $programme = null): Student
+{
+    $programme ??= Programme::factory()->for($campus)->create();
+
+    $user = userWithRole(Roles::STUDENT, [
+        'campus_id' => $campus->id,
+        'reference_no' => 'ADM/'.fake()->unique()->numerify('######'),
+    ]);
+
+    return Student::factory()->for($campus)->for($programme)->for($user)->create($attributes);
+}
+
+/**
+ * Create a fee structure with items given as [name, cents, isOptional] rows.
+ *
+ * @param  array<int, array{0: string, 1: int, 2: bool}>  $items
+ * @param  array<string, mixed>  $attributes
+ */
+function feeStructureFor(Campus $campus, Programme $programme, array $items, array $attributes = []): FeeStructure
+{
+    $structure = FeeStructure::factory()->for($campus)->for($programme)->create($attributes);
+
+    foreach ($items as [$name, $cents, $isOptional]) {
+        $structure->items()->create(['name' => $name, 'amount_cents' => $cents, 'is_optional' => $isOptional]);
+    }
+
+    return $structure;
 }
