@@ -19,4 +19,16 @@ return [
     'admin_email' => env('NEXCAMPUS_ADMIN_EMAIL'),
     'admin_password' => env('NEXCAMPUS_ADMIN_PASSWORD'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Fee clearance
+    |--------------------------------------------------------------------------
+    |
+    | The share of everything invoiced (arrears included) that a student must
+    | have paid to count as cleared. Set by the college's fee policy.
+    |
+    */
+
+    'clearance_percent' => (int) env('NEXCAMPUS_CLEARANCE_PERCENT', 100),
+
 ];

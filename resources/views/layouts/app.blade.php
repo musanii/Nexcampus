@@ -23,7 +23,16 @@
 
         <div class="nav">
             <a href="{{ route('dashboard') }}" @if (request()->routeIs('dashboard')) aria-current="page" @endif>Dashboard</a>
+            @if (auth()->user()->hasRole('student'))
+                <a href="{{ route('fees.mine') }}" @if (request()->routeIs('fees.mine')) aria-current="page" @endif>My fees</a>
+            @endif
+            @if (auth()->user()->hasAnyRole(['accountant', 'admin', 'super_admin']))
+                <a href="{{ route('fees.structures.index') }}" @if (request()->routeIs('fees.structures.*')) aria-current="page" @endif>Fee structures</a>
+                <a href="{{ route('fees.invoices.index') }}" @if (request()->routeIs('fees.invoices.index')) aria-current="page" @endif>Invoices</a>
+                <a href="{{ route('fees.payments.index') }}" @if (request()->routeIs('fees.payments.*')) aria-current="page" @endif>Payments</a>
+            @endif
             @if (auth()->user()->hasAnyRole(['admin', 'super_admin']))
+                <a href="{{ route('programmes.index') }}" @if (request()->routeIs('programmes.*')) aria-current="page" @endif>Programmes</a>
                 <a href="{{ route('campuses.index') }}" @if (request()->routeIs('campuses.*')) aria-current="page" @endif>Campuses</a>
             @endif
         </div>
