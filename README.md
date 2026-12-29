@@ -88,8 +88,7 @@ About six months in three phases. Each phase ends with acceptance testing agains
 | SRS and quotation | Delivered to the client |
 | Design preview (Laravel screens and Moodle theme) | Approved |
 | Laravel scaffold | In this repository |
-| Platform core (login, roles, campuses, audit log) | Done and merged |
-| Fees module (structures, invoices, payments, statements, clearance) | In progress |
+| Platform core | Written, being merged into the scaffold |
 | Phase 1 remainder | Not started |
 | Phases 2 and 3 | Not started |
 
