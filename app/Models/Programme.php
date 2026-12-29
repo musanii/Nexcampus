@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['campus_id', 'name', 'code', 'years', 'is_active'])]
+#[Fillable(['campus_id', 'name', 'code', 'years', 'is_active', 'min_kcse_grade', 'accepting_applications'])]
 class Programme extends Model
 {
     /** @use HasFactory<ProgrammeFactory> */
@@ -25,6 +25,7 @@ class Programme extends Model
     {
         return [
             'is_active' => 'boolean',
+            'accepting_applications' => 'boolean',
         ];
     }
 

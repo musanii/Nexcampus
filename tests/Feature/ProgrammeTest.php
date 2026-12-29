@@ -48,3 +48,36 @@ it('keeps accountants out of programme administration', function () {
         ->get('/admin/programmes')
         ->assertForbidden();
 });
+
+it('records the admission criteria on a programme', function () {
+    $campus = Campus::factory()->create();
+
+    $this->actingAs(userWithRole(Roles::ADMIN, ['campus_id' => $campus->id]))
+        ->post('/admin/programmes', [
+            'name' => 'Diploma in Nursing',
+            'code' => 'dn',
+            'years' => 3,
+            'min_kcse_grade' => 'C+',
+            'accepting_applications' => '1',
+        ])
+        ->assertSessionHasNoErrors();
+
+    $programme = Programme::firstOrFail();
+
+    expect($programme->min_kcse_grade)->toBe('C+')
+        ->and($programme->accepting_applications)->toBeTrue();
+});
+
+it('closes applications when the box is left unticked and rejects an unknown grade', function () {
+    $campus = Campus::factory()->create();
+    $admin = userWithRole(Roles::ADMIN, ['campus_id' => $campus->id]);
+
+    $this->actingAs($admin)
+        ->post('/admin/programmes', ['name' => 'Closed One', 'code' => 'cl', 'years' => 2])
+        ->assertSessionHasNoErrors();
+
+    expect(Programme::firstOrFail()->accepting_applications)->toBeFalse();
+
+    $this->post('/admin/programmes', ['name' => 'Bad Grade', 'code' => 'bg', 'years' => 2, 'min_kcse_grade' => 'F'])
+        ->assertSessionHasErrors('min_kcse_grade');
+});

@@ -53,7 +53,7 @@ Stores and procurement, asset register, transport, alumni tracking.
 ## Technology
 
 - **Application:** Laravel with Blade views, as a single monolith. Livewire and Alpine only where a screen needs to be interactive.
-- **Roles and permissions:** `spatie/laravel-permission`. Eleven default roles: super admin, admin, student, parent, tutor, exam officer, accountant, HR officer, hostel manager, librarian, admissions officer.
+- **Roles and permissions:** `spatie/laravel-permission`. Twelve default roles: super admin, admin, student, parent, tutor, exam officer, accountant, HR officer, hostel manager, librarian, admissions officer, applicant.
 - **Campus isolation:** a global Eloquent scope on every campus-owned model.
 - **Audit trail:** model events writing to an append-only `audit_logs` table.
 - **Tests:** Pest. Pint for code style.

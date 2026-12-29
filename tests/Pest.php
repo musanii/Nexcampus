@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Application;
 use App\Models\Campus;
 use App\Models\FeeStructure;
 use App\Models\Programme;
@@ -98,4 +99,30 @@ function feeStructureFor(Campus $campus, Programme $programme, array $items, arr
     }
 
     return $structure;
+}
+
+/**
+ * Create an applicant account at the given campus.
+ *
+ * @param  array<string, mixed>  $attributes
+ */
+function applicantIn(Campus $campus, array $attributes = []): User
+{
+    return userWithRole(Roles::APPLICANT, $attributes + ['campus_id' => $campus->id, 'user_type' => 'applicant']);
+}
+
+/**
+ * Give an application the documents it needs before it can be submitted.
+ */
+function attachRequiredDocuments(Application $application): void
+{
+    foreach (Application::REQUIRED_DOCUMENTS as $type) {
+        $application->documents()->create([
+            'type' => $type,
+            'original_name' => "{$type}.pdf",
+            'path' => "applications/{$application->id}/{$type}.pdf",
+            'mime' => 'application/pdf',
+            'size_bytes' => 1000,
+        ]);
+    }
 }

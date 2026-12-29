@@ -23,6 +23,12 @@
 
         <div class="nav">
             <a href="{{ route('dashboard') }}" @if (request()->routeIs('dashboard')) aria-current="page" @endif>Dashboard</a>
+            @if (auth()->user()->hasRole('applicant'))
+                <a href="{{ route('applications.show') }}" @if (request()->routeIs('applications.show')) aria-current="page" @endif>My application</a>
+            @endif
+            @if (auth()->user()->hasAnyRole(['admissions_officer', 'admin', 'super_admin']))
+                <a href="{{ route('admissions.index') }}" @if (request()->routeIs('admissions.*')) aria-current="page" @endif>Applications</a>
+            @endif
             @if (auth()->user()->hasRole('student'))
                 <a href="{{ route('fees.mine') }}" @if (request()->routeIs('fees.mine')) aria-current="page" @endif>My fees</a>
             @endif
