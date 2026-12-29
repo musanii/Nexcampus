@@ -53,7 +53,7 @@ Stores and procurement, asset register, transport, alumni tracking.
 ## Technology
 
 - **Application:** Laravel with Blade views, as a single monolith. Livewire and Alpine only where a screen needs to be interactive.
-- **Roles and permissions:** `spatie/laravel-permission`. Eleven default roles: super admin, admin, student, parent, tutor, exam officer, accountant, HR officer, hostel manager, librarian, admissions officer.
+- **Roles and permissions:** `spatie/laravel-permission`. Twelve default roles: super admin, admin, student, parent, tutor, exam officer, accountant, HR officer, hostel manager, librarian, admissions officer, applicant.
 - **Campus isolation:** a global Eloquent scope on every campus-owned model.
 - **Audit trail:** model events writing to an append-only `audit_logs` table.
 - **Tests:** Pest. Pint for code style.
@@ -89,7 +89,8 @@ About six months in three phases. Each phase ends with acceptance testing agains
 | Design preview (Laravel screens and Moodle theme) | Approved |
 | Laravel scaffold | In this repository |
 | Platform core (login, roles, campuses, audit log) | Done and merged |
-| Fees module (structures, invoices, payments, statements, clearance) | In progress |
+| Fees module (structures, invoices, payments, statements, clearance) | Done |
+| Online Admissions (apply, review, letter, admit as student) | In progress |
 | Phase 1 remainder | Not started |
 | Phases 2 and 3 | Not started |
 

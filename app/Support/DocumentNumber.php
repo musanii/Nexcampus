@@ -13,6 +13,7 @@ final class DocumentNumber
     private const PREFIXES = [
         'invoice' => 'INV',
         'receipt' => 'RCT',
+        'admission' => 'ADM',
     ];
 
     public static function next(int $campusId, string $name): string

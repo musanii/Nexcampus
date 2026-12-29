@@ -53,6 +53,11 @@ class User extends Authenticatable
         return $this->hasOne(Student::class);
     }
 
+    public function application(): HasOne
+    {
+        return $this->hasOne(Application::class);
+    }
+
     public function isActive(): bool
     {
         return $this->status === 'active';

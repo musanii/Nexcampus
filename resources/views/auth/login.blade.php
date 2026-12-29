@@ -51,6 +51,8 @@
             <label class="check"><input type="checkbox" name="remember" value="1">Keep me signed in on this device</label>
 
             <button type="submit" class="btn">Sign in</button>
+
+            <p class="hint">Applying to join? <a href="{{ route('applicant.register') }}">Create an applicant account</a></p>
         </form>
     </section>
 </div>

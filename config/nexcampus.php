@@ -31,4 +31,21 @@ return [
 
     'clearance_percent' => (int) env('NEXCAMPUS_CLEARANCE_PERCENT', 100),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Admissions
+    |--------------------------------------------------------------------------
+    |
+    | The intake now open for applications, the application fee in whole
+    | shillings (0 for none), and the joining instructions printed on admission letters.
+    |
+    */
+
+    'intake' => env('NEXCAMPUS_INTAKE', '2027/2028'),
+    'application_fee' => (int) env('NEXCAMPUS_APPLICATION_FEE', 0),
+    'joining_instructions' => env(
+        'NEXCAMPUS_JOINING_INSTRUCTIONS',
+        'Report to the registrar with your original certificates, national ID and passport photographs. Bring proof of the first payment shown below.'
+    ),
+
 ];

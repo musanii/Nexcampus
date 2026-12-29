@@ -30,6 +30,8 @@ final class Roles
 
     public const ADMISSIONS_OFFICER = 'admissions_officer';
 
+    public const APPLICANT = 'applicant';
+
     public const ALL = [
         self::SUPER_ADMIN,
         self::ADMIN,
@@ -42,5 +44,6 @@ final class Roles
         self::HOSTEL_MANAGER,
         self::LIBRARIAN,
         self::ADMISSIONS_OFFICER,
+        self::APPLICANT,
     ];
 }
