@@ -1,0 +1,220 @@
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true
+
+   PASS  Tests\Unit\KcseGradeTest
+  ✓ it compares a grade with a minimum with ('A', 'C', true)
+  ✓ it compares a grade with a minimum with ('B', 'C', true)
+  ✓ it compares a grade with a minimum with ('C', 'C', true)
+  ✓ it compares a grade with a minimum with ('C-', 'C', false)
+  ✓ it compares a grade with a minimum with ('D', 'C', false)
+  ✓ it compares a grade with a minimum with ('B-', 'B', false)
+  ✓ it compares a grade with a minimum with ('E', 'D-', false)
+  ✓ it never meets a minimum when a grade is not recognised
+
+   PASS  Tests\Unit\MoneyTest
+  ✓ it formats cents as shillings with (0, 'KES 0.00')
+  ✓ it formats cents as shillings with (4500000, 'KES 45,000.00')
+  ✓ it formats cents as shillings with (250050, 'KES 2,500.50')
+  ✓ it formats cents as shillings with (-10000, '-KES 100.00')
+  ✓ it converts amounts to whole cents without drift with ('45000', 4500000)
+  ✓ it converts amounts to whole cents without drift with ('2500.50', 250050)
+  ✓ it converts amounts to whole cents without drift with ('19.99', 1999)
+  ✓ it converts amounts to whole cents without drift with (0.1, 10)
+  ✓ it converts amounts to whole cents without drift with (7, 700)
+
+   PASS  Tests\Feature\AdmissionConversionTest
+  ✓ it turns an accepted applicant into a student with an admission num… 0.18s  
+  ✓ it issues the first semester invoice from the matching fee structur… 0.02s  
+  ✓ it ignores fee structures for another intake or semester             0.02s  
+  ✓ it admits without an invoice when no fee structure exists yet        0.01s  
+  ✓ it numbers admissions one after another                              0.02s  
+  ✓ it only admits accepted applications, and only once with (App\Enums… 0.01s  
+  ✓ it only admits accepted applications, and only once with (App\Enums… 0.01s  
+  ✓ it only admits accepted applications, and only once with (App\Enums… 0.01s  
+  ✓ it only admits accepted applications, and only once with (App\Enums… 0.01s  
+  ✓ it lets the new student sign in as a student and pay fees            0.03s  
+  ✓ it shows the admission letter to an accepted applicant with the fir… 0.01s  
+  ✓ it keeps the letter from applicants who are not accepted yet with (… 0.01s  
+  ✓ it keeps the letter from applicants who are not accepted yet with (… 0.01s  
+  ✓ it keeps the letter from applicants who are not accepted yet with (… 0.01s  
+  ✓ it lets the admitted student still open the letter with their admis… 0.02s  
+  ✓ it lets staff open the letter                                        0.02s  
+  ✓ it gives a student with no application no letter                     0.01s  
+
+   PASS  Tests\Feature\AdmissionReviewTest
+  ✓ it lets admissions officers and admins in, and keeps everyone else…  0.02s  
+  ✓ it lets admissions officers and admins in, and keeps everyone else…  0.01s  
+  ✓ it lets admissions officers and admins in, and keeps everyone else…  0.01s  
+  ✓ it lets admissions officers and admins in, and keeps everyone else…  0.01s  
+  ✓ it lets admissions officers and admins in, and keeps everyone else…  0.01s  
+  ✓ it lets admissions officers and admins in, and keeps everyone else…  0.01s  
+  ✓ it lists submitted applications but not drafts                       0.01s  
+  ✓ it filters by status and programme                                   0.02s  
+  ✓ it shows whether the applicant meets the programme minimum with ('B… 0.01s  
+  ✓ it shows whether the applicant meets the programme minimum with ('D… 0.01s  
+  ✓ it says so when a programme sets no minimum                          0.01s  
+  ✓ it shortlists a submitted application                                0.01s  
+  ✓ it holds an application until the application fee is recorded        0.02s  
+  ✓ it needs a reference to record the fee and ignores applications wit… 0.01s  
+  ✓ it accepts an application and records who decided                    0.01s  
+  ✓ it declines an application only with a reason                        0.01s  
+  ✓ it lets a declined applicant see the reason                          0.01s  
+  ✓ it refuses decisions that do not fit the current status with datase… 0.01s  
+  ✓ it refuses decisions that do not fit the current status with datase… 0.01s  
+  ✓ it refuses decisions that do not fit the current status with datase… 0.01s  
+  ✓ it refuses decisions that do not fit the current status with datase… 0.01s  
+  ✓ it hides applications from officers at another campus                0.01s  
+  ✓ it writes decisions to the audit log                                 0.01s  
+
+   PASS  Tests\Feature\ApplicantRegistrationTest
+  ✓ it shows the registration page and links to it from sign in          0.02s  
+  ✓ it registers an applicant, signs them in and sends them to their ap… 0.01s  
+  ✓ it rejects a duplicate email, a short password and a mismatch with…  0.01s  
+  ✓ it rejects a duplicate email, a short password and a mismatch with…  0.01s  
+  ✓ it rejects a duplicate email, a short password and a mismatch with…  0.01s  
+  ✓ it rejects an inactive campus                                        0.01s  
+  ✓ it sends an applicant from the dashboard to their application        0.01s  
+  ✓ it keeps applicants out of staff and fee screens                     0.01s  
+  ✓ it sends guests to sign in                                           0.01s  
+
+   PASS  Tests\Feature\ApplicationDocumentAccessTest
+  ✓ it lets the applicant open their own document                        0.02s  
+  ✓ it lets admissions staff at the same campus open it                  0.01s  
+  ✓ it keeps other applicants out                                        0.01s  
+  ✓ it keeps staff at another campus out                                 0.02s  
+  ✓ it sends guests to sign in                                           0.17s  
+
+   PASS  Tests\Feature\ApplicationFormTest
+  ✓ it shows the programmes that are open                                0.01s  
+  ✓ it starts a draft application with the intake and fee from settings  0.02s  
+  ✓ it refuses a closed programme and a programme at another campus      0.01s  
+  ✓ it does not start a second application                               0.01s  
+  ✓ it saves personal details on a draft                                 0.01s  
+  ✓ it rejects unrecognised grades and future dates of birth             0.01s  
+  ✓ it will not submit until details and documents are complete          0.01s  
+  ✓ it names the documents that are missing                              0.01s  
+  ✓ it submits a complete application and then locks it                  0.01s  
+  ✓ it uploads a document to private storage                             0.01s  
+  ✓ it rejects documents of the wrong kind or size with dataset "text f… 0.01s  
+  ✓ it rejects documents of the wrong kind or size with dataset "too la… 0.01s  
+  ✓ it rejects an unknown document type                                  0.01s  
+  ✓ it removes a document from a draft                                   0.01s  
+  ✓ it does not let an applicant remove someone elses document           0.01s  
+  ✓ it stops uploads once the application is submitted                   0.01s  
+
+   PASS  Tests\Feature\AuditTest
+  ✓ it logs a created record with the signed-in user                     0.02s  
+  ✓ it records old and new values on update                              0.01s  
+  ✓ it never writes passwords or tokens to the log                       0.01s  
+  ✓ it cannot be changed or deleted                                      0.01s  
+
+   PASS  Tests\Feature\CampusScopeTest
+  ✓ it shows a user only their own campus                                0.01s  
+  ✓ it gives new rows the signed-in users campus                         0.01s  
+  ✓ it lets a super admin see every campus                               0.01s  
+  ✓ it applies no filter when nobody is signed in                        0.01s  
+
+   PASS  Tests\Feature\CampusTest
+  ✓ it lets an admin add a campus and uppercases its code                0.01s  
+  ✓ it rejects a duplicate campus code                                   0.01s  
+  ✓ it requires a campus name                                            0.01s  
+  ✓ it stops a student adding a campus                                   0.01s  
+  ✓ it lists the campuses                                                0.01s  
+
+   PASS  Tests\Feature\DocumentNumberTest
+  ✓ it counts up without gaps for each document type                     0.01s  
+  ✓ it keeps a separate sequence for each campus                         0.01s  
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ guests are sent to the sign-in page                                  0.01s  
+
+   PASS  Tests\Feature\FeeAccountTest
+  ✓ it works out invoiced, paid and balance                              0.01s  
+  ✓ it ignores cancelled invoices and reversed payments                  0.01s  
+  ✓ it is cleared only when the full amount is paid by default           0.01s  
+  ✓ it follows the clearance percentage the college sets                 0.01s  
+  ✓ it treats a student with nothing invoiced as cleared                 0.01s  
+  ✓ it shows a credit as a negative balance                              0.01s  
+
+   PASS  Tests\Feature\FeeStructureTest
+  ✓ it lets an accountant create a fee structure with its items          0.02s  
+  ✓ it rejects a second structure for the same programme, year and seme… 0.01s  
+  ✓ it needs at least one fee item                                       0.01s  
+  ✓ it rejects a malformed academic year and a zero amount               0.01s  
+  ✓ it does not find programmes from another campus                      0.01s  
+  ✓ it keeps fee management away from students and tutors with ('studen… 0.01s  
+  ✓ it keeps fee management away from students and tutors with ('tutor'… 0.01s  
+  ✓ it keeps fee management away from students and tutors with ('librar… 0.01s  
+  ✓ it lists structures and shows one with its totals                    0.02s  
+
+   PASS  Tests\Feature\InvoiceGenerationTest
+  ✓ it invoices every matching active student the compulsory items only  0.02s  
+  ✓ it skips students who are in another year, another programme or not… 0.02s  
+  ✓ it is safe to run twice                                              0.01s  
+  ✓ it never invoices students at another campus                         0.02s  
+  ✓ it will not issue invoices from a structure with only optional item… 0.01s  
+  ✓ it hides another campus structure from an accountant                 0.01s  
+  ✓ it lists invoices                                                    0.01s  
+
+   PASS  Tests\Feature\LoginTest
+  ✓ it shows the sign-in page                                            0.01s  
+  ✓ it signs in with an email address                                    0.01s  
+  ✓ it signs in with an admission number                                 0.01s  
+  ✓ it rejects a wrong password                                          0.21s  
+  ✓ it refuses accounts that are not active with ('suspended')           0.21s  
+  ✓ it refuses accounts that are not active with ('inactive')            0.21s  
+  ✓ it throttles repeated sign-in attempts                               1.02s  
+  ✓ it shows the dashboard to a signed-in user and signs them out        0.01s  
+  ✓ it keeps the password out of the user payload                        0.01s  
+
+   PASS  Tests\Feature\PaymentTest
+  ✓ it records a payment and gives it a receipt number                   0.02s  
+  ✓ it numbers receipts one after another                                0.01s  
+  ✓ it rejects a reference that was already recorded                     0.01s  
+  ✓ it allows several cash payments without a reference                  0.01s  
+  ✓ it needs a reference for bank and M-Pesa payments with ('bank')      0.01s  
+  ✓ it needs a reference for bank and M-Pesa payments with ('mpesa')     0.01s  
+  ✓ it rejects an unknown admission number                               0.01s  
+  ✓ it does not take payments for students at another campus             0.01s  
+  ✓ it rejects a zero amount and a future date                           0.01s  
+  ✓ it reverses a payment with a reason and takes it out of the balance  0.01s  
+  ✓ it needs a reason to reverse a payment                               0.01s  
+  ✓ it does not reverse a payment twice                                  0.01s  
+  ✓ it keeps students out of payment screens                             0.01s  
+  ✓ it lists payments with their receipts                                0.02s  
+
+   PASS  Tests\Feature\ProgrammeTest
+  ✓ it lets an admin add a programme at their campus                     0.01s  
+  ✓ it rejects a duplicate code at the same campus but not at another    0.01s  
+  ✓ it lists programmes with their student counts                        0.01s  
+  ✓ it keeps accountants out of programme administration                 0.01s  
+  ✓ it records the admission criteria on a programme                     0.01s  
+  ✓ it closes applications when the box is left unticked and rejects an… 0.01s  
+
+   PASS  Tests\Feature\RoleAccessTest
+  ✓ it sends guests to the sign-in page                                  0.01s  
+  ✓ it forbids roles that are not allowed with ('student')               0.01s  
+  ✓ it forbids roles that are not allowed with ('tutor')                 0.01s  
+  ✓ it forbids roles that are not allowed with ('accountant')            0.01s  
+  ✓ it allows admins and super admins with ('admin')                     0.01s  
+  ✓ it allows admins and super admins with ('super_admin')               0.01s  
+
+   PASS  Tests\Feature\SeederTest
+  ✓ it creates the roles, the first campus and a super admin             0.01s  
+  ✓ it changes nothing when run twice                                    0.02s  
+  ✓ it refuses to seed in production without admin details               0.01s  
+
+   PASS  Tests\Feature\StatementTest
+  ✓ it shows a student their own statement                               0.01s  
+  ✓ it shows the fee balance on the student dashboard                    0.01s  
+  ✓ it does not show a fee card to staff                                 0.01s  
+  ✓ it lets an accountant open any statement at their campus             0.01s  
+  ✓ it hides statements from another campus                              0.01s  
+  ✓ it keeps students out of the staff statement route                   0.01s  
+  ✓ it returns not found for a super admin without a student record      0.01s  
+  ✓ it sends guests to sign in                                           0.01s  
+
+  Tests:    172 passed (435 assertions)
+  Duration: 3.91s
+
